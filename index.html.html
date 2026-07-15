@@ -415,6 +415,17 @@
             <option value="not_started">まだ着手できていない</option>
           </select>
         </div>
+        <div class="field">
+          <label for="persona">あなたに近いもの</label>
+          <select id="persona" name="persona" required>
+            <option value="" disabled selected>選択してください</option>
+            <option value="freelancer">フリーランス</option>
+            <option value="indie_developer">個人開発者</option>
+            <option value="employee">会社員</option>
+            <option value="startup">スタートアップ</option>
+            <option value="student">学生</option>
+          </select>
+        </div>
         <button type="submit">Waitlistに参加する</button>
         <p class="fineprint">スパムは送りません。招待の連絡のみ、月1〜2通程度です。</p>
       </form>
@@ -511,7 +522,8 @@
     const payload = {
       email: document.getElementById('email').value,
       stage: document.getElementById('stage').value,
-      design_method: document.getElementById('design_method').value
+      design_method: document.getElementById('design_method').value,
+      persona: document.getElementById('persona').value
     };
 
     fetch('https://n8n-production-253a.up.railway.app/webhook/framecast-waitlist', {
